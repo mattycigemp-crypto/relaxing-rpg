@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Embers of the Verdant — A Relaxing RPG</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <!-- HUD -->
+      <div id="hud" class="hidden">
+        <div class="hud-top-left">
+          <div class="health-wrap">
+            <div class="health-bar"><div id="health-fill"></div></div>
+            <div class="health-label">HP</div>
+          </div>
+          <div class="stamina-wrap">
+            <div class="stamina-bar"><div id="stamina-fill"></div></div>
+          </div>
+        </div>
+        <div class="hud-top-right">
+          <div id="time-of-day">Dawn</div>
+          <div id="objective-panel">
+            <div class="objective-title">Quest</div>
+            <div id="objective-text">—</div>
+          </div>
+        </div>
+        <div class="hud-bottom-center">
+          <div id="tooltip"></div>
+        </div>
+      </div>
+
+      <!-- Letterbox bars for cutscenes -->
+      <div id="letterbox" class="hidden">
+        <div class="bar top"></div>
+        <div class="bar bottom"></div>
+      </div>
+
+      <!-- Subtitles/dialogue -->
+      <div id="dialogue" class="hidden">
+        <div id="dialogue-speaker"></div>
+        <div id="dialogue-text"></div>
+      </div>
+
+      <!-- Fade overlay -->
+      <div id="fade"></div>
+
+      <!-- Title screen -->
+      <div id="title-screen">
+        <div class="title-inner">
+          <h1 class="game-title">Embers of the Verdant</h1>
+          <p class="game-subtitle">A quiet tale told in moonlight</p>
+          <div class="menu">
+            <button id="start-btn" class="menu-btn">Begin</button>
+            <button id="skip-btn" class="menu-btn secondary">Skip Intro</button>
+          </div>
+          <p class="controls-hint">
+            <strong>WASD</strong> move · <strong>Mouse</strong> look · <strong>Shift</strong> sprint ·
+            <strong>Space</strong> jump · <strong>Left Click</strong> attack · <strong>E</strong> interact ·
+            <strong>Esc</strong> pause
+          </p>
+          <p class="credits">Made with Three.js · CC0 soundscapes · free to remix</p>
+        </div>
+      </div>
+
+      <!-- Pause menu -->
+      <div id="pause-menu" class="hidden">
+        <div class="pause-inner">
+          <h2>Paused</h2>
+          <button id="resume-btn" class="menu-btn">Resume</button>
+          <label class="slider-row">
+            Volume
+            <input id="volume" type="range" min="0" max="1" step="0.01" value="0.5" />
+          </label>
+          <label class="slider-row">
+            Mouse Sensitivity
+            <input id="sensitivity" type="range" min="0.1" max="3" step="0.05" value="1" />
+          </label>
+          <button id="quit-btn" class="menu-btn secondary">Return to Title</button>
+        </div>
+      </div>
+
+      <!-- Mission complete toast -->
+      <div id="toast" class="hidden"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
