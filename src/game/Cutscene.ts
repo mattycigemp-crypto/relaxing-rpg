@@ -30,6 +30,8 @@ export class CutscenePlayer {
   private cam: ThirdPersonCamera;
   private running = false;
   private spec: CutsceneSpec | null = null;
+  private startedAt = 0;
+  private skipOffset = 0;
   private elapsed = 0;
   private shownLines = new Set<number>();
   private dialogueHideAt = -1;
@@ -44,6 +46,8 @@ export class CutscenePlayer {
 
   play(spec: CutsceneSpec) {
     this.spec = spec;
+    this.startedAt = performance.now() / 1000;
+    this.skipOffset = 0;
     this.elapsed = 0;
     this.shownLines.clear();
     this.dialogueHideAt = -1;
@@ -53,12 +57,14 @@ export class CutscenePlayer {
 
   skip() {
     if (!this.running || !this.spec) return;
-    this.elapsed = this.spec.duration + 1;
+    this.skipOffset = this.spec.duration + 1;
   }
 
-  update(dt: number) {
+  update(_dt: number) {
     if (!this.running || !this.spec) return;
-    this.elapsed += dt;
+    // Use wall-clock time so timing is robust to RAF throttling when the tab
+    // is backgrounded or framerate drops.
+    this.elapsed = performance.now() / 1000 - this.startedAt + this.skipOffset;
 
     // Interpolate camera pose along keyframes.
     const keys = this.spec.keys;
