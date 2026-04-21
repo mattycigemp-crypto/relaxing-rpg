@@ -34,16 +34,19 @@ export class Input {
     if (this.pointerLocked) document.exitPointerLock();
   }
 
-  // Consume single-frame edge events at the start of each tick.
-  beginFrame() {
-    this.leftPressedEdge = false;
-    this.interactPressedEdge = false;
-    this.escPressedEdge = false;
-  }
+  // No-op retained for compatibility; edge flags are cleared at the END of the
+  // frame so they survive input events that fire between frames (keydown and
+  // mousedown are dispatched by the browser before the next RAF callback, so
+  // clearing them at the start of tick would zero them before updatePlaying
+  // has a chance to read them).
+  beginFrame() {}
 
   endFrame() {
     this.mouseDX = 0;
     this.mouseDY = 0;
+    this.leftPressedEdge = false;
+    this.interactPressedEdge = false;
+    this.escPressedEdge = false;
   }
 
   private onKeyDown = (e: KeyboardEvent) => {
